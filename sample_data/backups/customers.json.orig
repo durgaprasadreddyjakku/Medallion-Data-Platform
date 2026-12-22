@@ -1,0 +1,152 @@
+[
+  {
+    "customer_id": "C001",
+    "customer": "Ravi",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C002",
+    "customer": "Kumar",
+    "city": "Chennai"
+  },
+  {
+    "customer_id": "C003",
+    "customer": "Priya",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C004",
+    "customer": "Anil",
+    "city": "Warangal"
+  },
+  {
+    "customer_id": "C005",
+    "customer": "Sandeep",
+    "city": "Vijayawada"
+  },
+  {
+    "customer_id": "C006",
+    "customer": "Meena",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C007",
+    "customer": "Arjun",
+    "city": "Bengaluru"
+  },
+  {
+    "customer_id": "C008",
+    "customer": "Divya",
+    "city": "Chennai"
+  },
+  {
+    "customer_id": "C009",
+    "customer": "Rahul",
+    "city": "Warangal"
+  },
+  {
+    "customer_id": "C010",
+    "customer": "Sneha",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C011",
+    "customer": "Vikram",
+    "city": "Pune"
+  },
+  {
+    "customer_id": "C012",
+    "customer": "Kavya",
+    "city": "Vijayawada"
+  },
+  {
+    "customer_id": "C013",
+    "customer": "Manoj",
+    "city": "Bengaluru"
+  },
+  {
+    "customer_id": "C014",
+    "customer": "Pooja",
+    "city": "Chennai"
+  },
+  {
+    "customer_id": "C015",
+    "customer": "Sai",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C016",
+    "customer": "Nithya",
+    "city": "Pune"
+  },
+  {
+    "customer_id": "C017",
+    "customer": "Kiran",
+    "city": "Warangal"
+  },
+  {
+    "customer_id": "C018",
+    "customer": "Akhil",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C019",
+    "customer": "Teja",
+    "city": "Vijayawada"
+  },
+  {
+    "customer_id": "C020",
+    "customer": "Lakshmi",
+    "city": "Chennai"
+  },
+  {
+    "customer_id": "C021",
+    "customer": "Varun",
+    "city": "Bengaluru"
+  },
+  {
+    "customer_id": "C022",
+    "customer": "Swathi",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C023",
+    "customer": "Naveen",
+    "city": "Pune"
+  },
+  {
+    "customer_id": "C024",
+    "customer": "Harsha",
+    "city": "Warangal"
+  },
+  {
+    "customer_id": "C025",
+    "customer": "Bhavya",
+    "city": "Chennai"
+  },
+  {
+    "customer_id": "C026",
+    "customer": "Charan",
+    "city": "Hyderabad"
+  },
+  {
+    "customer_id": "C027",
+    "customer": "Keerthi",
+    "city": "Vijayawada"
+  },
+  {
+    "customer_id": "C028",
+    "customer": "Madhav",
+    "city": "Bengaluru"
+  },
+  {
+    "customer_id": "C029",
+    "customer": "Asha",
+    "city": "Pune"
+  },
+  {
+    "customer_id": "C030",
+    "customer": "Rohit",
+    "city": "Hyderabad"
+  }
+]

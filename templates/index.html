@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medallion Pipeline · Data Ingestion & Lineage Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)"/>
+            <path d="M18 8L28 13.5L18 19L8 13.5L18 8Z" fill="#ffffff" fill-opacity="0.95"/>
+            <path d="M8 18.5L18 24L28 18.5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+            <path d="M8 23.5L18 29L28 23.5" stroke="#99f6e4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563eb"/>
+                <stop offset="0.55" stop-color="#7c3aed"/>
+                <stop offset="1" stop-color="#0d9488"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Medallion Data Platform</div>
+          <div class="brand-sub">Automated Ingestion · Validation · Lineage Verification</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="modeBadge" class="badge badge-teal">Checking mode…</span>
+        <span id="pipelineStatusBadge" class="badge badge-blue">READY</span>
+        <button id="btnRunSample" class="btn btn-primary" type="button">
+          <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 3.7A1 1 0 0 0 4.8 4.5v11a1 1 0 0 0 1.5.8l9.2-5.5a1 1 0 0 0 0-1.7L6.3 3.7Z"/></svg>
+          Run Sample Pipeline
+        </button>
+        <button id="btnRefresh" class="btn btn-ghost" type="button" title="Refresh dashboard data">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10a6 6 0 1 1 1.76 4.24M4 10V6m0 4h4"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Dashboard sections">
+      <div class="nav-tabs-inner">
+        <button class="tab-btn active" data-tab="overview" type="button">
+          <span class="tab-dot dot-blue"></span>Overview Dashboard
+        </button>
+        <button class="tab-btn" data-tab="bronze" type="button">
+          <span class="tab-dot dot-bronze"></span>Bronze Layer
+        </button>
+        <button class="tab-btn" data-tab="silver" type="button">
+          <span class="tab-dot dot-silver"></span>Silver Layer
+        </button>
+        <button class="tab-btn" data-tab="gold" type="button">
+          <span class="tab-dot dot-gold"></span>Gold Layer
+        </button>
+        <button class="tab-btn" data-tab="lineage" type="button">
+          <span class="tab-dot dot-purple"></span>Data Lineage
+        </button>
+        <button class="tab-btn" data-tab="rejected" type="button">
+          <span class="tab-dot dot-rose"></span>Rejected Records
+          <span id="rejectedNavCount" class="nav-pill">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Toast / Alert Area -->
+    <div id="alertBanner" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingState" class="loading-card">
+      <div class="spinner"></div>
+      <div>Loading Medallion pipeline telemetry…</div>
+    </div>
+
+    <!-- TAB 1: OVERVIEW DASHBOARD -->
+    <section id="tab-overview" class="tab-panel active hidden">
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">End-to-End Medallion Architecture</div>
+          <h1>Automated Data Ingestion &amp; Lineage Dashboard</h1>
+          <p id="heroSummary">Monitoring raw Bronze ingestion, validated Silver partitions, curated Gold business KPIs, and complete execution lineage.</p>
+          <div class="hero-meta">
+            <span id="heroLastRun" class="hero-chip">Last run: —</span>
+            <span id="heroReconcile" class="hero-chip">Reconciliation: Checking…</span>
+            <span id="heroAwsNote" class="hero-chip">Storage: Local S3-Compatible</span>
+          </div>
+        </div>
+        <div class="hero-quality">
+          <div class="quality-ring-wrap">
+            <svg viewBox="0 0 120 120" class="quality-ring">
+              <circle cx="60" cy="60" r="50" class="ring-track"/>
+              <circle cx="60" cy="60" r="50" id="qualityRingFill" class="ring-fill"/>
+            </svg>
+            <div class="quality-ring-text">
+              <div id="qualityRingPct" class="ring-pct">0%</div>
+              <div class="ring-lbl">Quality</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">Total Revenue</div>
+          <div id="kpiRevenue" class="kpi-value">$0.00</div>
+          <div id="kpiRevenueSub" class="kpi-sub">From validated Silver sales</div>
+        </div>
+        <div class="kpi-card accent-teal">
+          <div class="kpi-label">Valid Transactions</div>
+          <div id="kpiTx" class="kpi-value">0</div>
+          <div id="kpiAovSub" class="kpi-sub">Avg order value: $0.00</div>
+        </div>
+        <div class="kpi-card accent-purple">
+          <div class="kpi-label">Active Customers</div>
+          <div id="kpiCustomers" class="kpi-value">0</div>
+          <div id="kpiCitiesSub" class="kpi-sub">Across 0 cities</div>
+        </div>
+        <div class="kpi-card accent-indigo">
+          <div class="kpi-label">Bronze Input Records</div>
+          <div id="kpiInput" class="kpi-value">0</div>
+          <div id="kpiInputSub" class="kpi-sub">Latest runs combined</div>
+        </div>
+        <div class="kpi-card accent-amber">
+          <div class="kpi-label">Duplicates Removed</div>
+          <div id="kpiDuplicates" class="kpi-value">0</div>
+          <div class="kpi-sub">Deduplicated in Silver</div>
+        </div>
+        <div class="kpi-card accent-rose">
+          <div class="kpi-label">Rejected Records</div>
+          <div id="kpiRejected" class="kpi-value">0</div>
+          <div class="kpi-sub">Isolated for audit</div>
+        </div>
+      </div>
+
+      <!-- Medallion Layer Status Cards -->
+      <div class="section-header">
+        <h2>Pipeline Layer Health</h2>
+        <span class="muted">Click any layer to inspect objects, schemas, and records</span>
+      </div>
+      <div class="layers-grid">
+        <button class="layer-card layer-bronze" data-jump="bronze" type="button">
+          <div class="layer-top">
+            <span class="layer-pill">BRONZE</span>
+            <span id="ovBronzeStatus" class="status-tag">STORED</span>
+          </div>
+          <h3>Raw Ingestion Layer</h3>
+          <p>Preserves exact CSV/JSON payloads with ingestion timestamps, execution IDs, and SHA-256 checksums.</p>
+          <div class="layer-stats">
+            <div><strong id="ovBronzeCount">0</strong><span>Objects</span></div>
+            <div><strong id="ovBronzeInput">0</strong><span>Input Rows</span></div>
+          </div>
+        </button>
+
+        <button class="layer-card layer-silver" data-jump="silver" type="button">
+          <div class="layer-top">
+            <span class="layer-pill">SILVER</span>
+            <span id="ovSilverStatus" class="status-tag">VALIDATED</span>
+          </div>
+          <h3>Cleaned &amp; Partitioned</h3>
+          <p>Validates schemas &amp; types, handles missing values, deduplicates, isolates rejects, and partitions by date.</p>
+          <div class="layer-stats">
+            <div><strong id="ovSilverValid">0</strong><span>Valid Rows</span></div>
+            <div><strong id="ovSilverParts">0</strong><span>Date Partitions</span></div>
+          </div>
+        </button>
+
+        <button class="layer-card layer-gold" data-jump="gold" type="button">
+          <div class="layer-top">
+            <span class="layer-pill">GOLD</span>
+            <span id="ovGoldStatus" class="status-tag">PUBLISHED</span>
+          </div>
+          <h3>Executive KPIs &amp; Reports</h3>
+          <p>Computes business KPIs strictly from Silver data, daily revenue summaries, customer stats, and lineage.</p>
+          <div class="layer-stats">
+            <div><strong id="ovGoldArtifacts">0</strong><span>Artifacts</span></div>
+            <div><strong id="ovGoldExecs">0</strong><span>Lineage Runs</span></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="section-header">
+        <h2>Business Analytics &amp; Trends</h2>
+        <span class="muted">Computed live from validated Silver layer records</span>
+      </div>
+      <div class="charts-grid">
+        <div class="panel chart-span-2">
+          <div class="panel-head">
+            <div>
+              <h3>Daily Revenue Trend</h3>
+              <p class="panel-sub">Business-date revenue aggregation from Silver sales</p>
+            </div>
+            <span id="trendBadge" class="chip chip-teal">0 days</span>
+          </div>
+          <div id="chartDailyTrend" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Category Distribution</h3>
+              <p class="panel-sub">Share of total revenue by product category</p>
+            </div>
+          </div>
+          <div id="chartCategoryDonut" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Revenue by City</h3>
+              <p class="panel-sub">Top cities contributing to sales</p>
+            </div>
+          </div>
+          <div id="chartCityRevenue" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Top Customers by Sales</h3>
+              <p class="panel-sub">Highest spending validated customers</p>
+            </div>
+          </div>
+          <div id="chartTopCustomers" class="chart-box"></div>
+        </div>
+
+        <!-- Dataset Upload Section -->
+        <div class="panel upload-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Ingest New Dataset</h3>
+              <p class="panel-sub">Upload a CSV or JSON file to trigger Bronze → Silver → Gold → Lineage</p>
+            </div>
+          </div>
+          <form id="uploadForm" class="upload-zone">
+            <input id="fileInput" type="file" accept=".csv,.json" hidden />
+            <div id="dropZone" class="drop-area" tabindex="0" role="button" aria-label="Upload CSV or JSON dataset">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <div class="drop-title">Drag &amp; drop CSV or JSON file here</div>
+              <div class="drop-sub">or click to browse (max 25 MB)</div>
+              <div id="selectedFileName" class="selected-file hidden"></div>
+            </div>
+            <div class="upload-actions">
+              <button id="btnUploadSubmit" class="btn btn-primary" type="submit" disabled>Upload &amp; Run Pipeline</button>
+              <span class="muted small">Expected: Sales CSV or Customers JSON</span>
+            </div>
+          </form>
+          <div id="uploadResult" class="upload-result hidden"></div>
+        </div>
+      </div>
+
+      <!-- Recent Executions -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Recent Pipeline Executions</h3>
+            <p class="panel-sub">Latest automated ingestion runs with record reconciliation</p>
+          </div>
+          <button class="btn btn-link" data-jump="lineage" type="button">View Full Lineage →</button>
+        </div>
+        <div id="overviewExecutionsTable"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BRONZE LAYER -->
+    <section id="tab-bronze" class="tab-panel hidden">
+      <div class="tab-intro">
+        <div>
+          <h2>Bronze Layer · Raw Ingestion</h2>
+          <p>Original CSV and JSON files preserved byte-for-byte with ingestion timestamps, source filenames, execution IDs, and SHA-256 checksums.</p>
+        </div>
+        <span id="bronzeModePill" class="chip chip-teal">Local S3-Compatible</span>
+      </div>
+
+      <div class="kpi-grid kpi-4">
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">Stored Objects</div>
+          <div id="brObjectCount" class="kpi-value">0</div>
+          <div class="kpi-sub">Immutable raw files</div>
+        </div>
+        <div class="kpi-card accent-purple">
+          <div class="kpi-label">Total Raw Size</div>
+          <div id="brTotalSize" class="kpi-value">0 KB</div>
+          <div class="kpi-sub">Preserved source bytes</div>
+        </div>
+        <div class="kpi-card accent-teal">
+          <div class="kpi-label">CSV / JSON Files</div>
+          <div id="brFormatSplit" class="kpi-value">0 / 0</div>
+          <div class="kpi-sub">Supported formats</div>
+        </div>
+        <div class="kpi-card accent-indigo">
+          <div class="kpi-label">Latest Ingestion</div>
+          <div id="brLatestTime" class="kpi-value kpi-sm">—</div>
+          <div class="kpi-sub">UTC timestamp</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Bronze Ingested Objects</h3>
+            <p class="panel-sub">Complete metadata log of every ingested raw file</p>
+          </div>
+          <input id="bronzeSearch" class="search-input" type="search" placeholder="Search filename, dataset, execution ID…" />
+        </div>
+        <div id="bronzeObjectsTable"></div>
+      </div>
+
+      <div id="bronzePreviewPanel" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h3 id="bronzePreviewTitle">Raw Record Preview</h3>
+            <p id="bronzePreviewSub" class="panel-sub">Formatted preview of raw ingested records</p>
+          </div>
+          <button id="btnCloseBronzePreview" class="btn btn-ghost btn-sm" type="button">Close Preview</button>
+        </div>
+        <div id="bronzePreviewTable"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SILVER LAYER -->
+    <section id="tab-silver" class="tab-panel hidden">
+      <div class="tab-intro">
+        <div>
+          <h2>Silver Layer · Validated &amp; Partitioned</h2>
+          <p>Schema-validated, normalized, deduplicated records saved in date-based partitions with invalid rows separated into rejected storage.</p>
+        </div>
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" data-silver-view="sales" type="button">Sales Dataset</button>
+          <button class="seg-btn" data-silver-view="customers" type="button">Customers Dataset</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid kpi-4">
+        <div class="kpi-card accent-teal">
+          <div class="kpi-label">Validated Sales</div>
+          <div id="svSalesCount" class="kpi-value">0</div>
+          <div class="kpi-sub">Clean &amp; deduplicated</div>
+        </div>
+        <div class="kpi-card accent-purple">
+          <div class="kpi-label">Validated Customers</div>
+          <div id="svCustomersCount" class="kpi-value">0</div>
+          <div class="kpi-sub">Clean &amp; deduplicated</div>
+        </div>
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">Date Partitions</div>
+          <div id="svPartitionCount" class="kpi-value">0</div>
+          <div class="kpi-sub">Business-date CSV partitions</div>
+        </div>
+        <div class="kpi-card accent-indigo">
+          <div class="kpi-label">Missing Value Ratio</div>
+          <div id="svMissingRatio" class="kpi-value">0.0%</div>
+          <div class="kpi-sub">Threshold limit: 20.0%</div>
+        </div>
+      </div>
+
+      <!-- Schema & Validation Summary -->
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Schema Validation Rules</h3>
+          <div id="silverSchemaCards" class="schema-grid"></div>
+        </div>
+        <div class="panel">
+          <h3>Missing-Value Quality Gate</h3>
+          <div id="silverQualityBars"></div>
+        </div>
+      </div>
+
+      <!-- Curated Records Table -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 id="silverTableTitle">Validated Silver Sales Records</h3>
+            <p id="silverTableSub" class="panel-sub">Clean, normalized, deduplicated rows ready for Gold KPI calculation</p>
+          </div>
+          <div class="table-controls">
+            <input id="silverSearch" class="search-input" type="search" placeholder="Search records…" />
+            <select id="silverFilter" class="select-input">
+              <option value="">All Categories</option>
+            </select>
+            <button id="btnDownloadSilver" class="btn btn-ghost btn-sm" type="button">Download CSV</button>
+          </div>
+        </div>
+        <div id="silverRecordsTable"></div>
+        <div id="silverPagination" class="pagination"></div>
+      </div>
+
+      <!-- Date Partition Explorer -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Date-Based Partitions</h3>
+            <p class="panel-sub">Silver outputs organized by ingestion date and sales business date (`year=YYYY/month=MM/day=DD`)</p>
+          </div>
+          <select id="partitionTypeFilter" class="select-input">
+            <option value="all">All Partition Types</option>
+            <option value="business_date">Business-Date Partitions</option>
+            <option value="ingestion_date">Ingestion-Date Partitions</option>
+          </select>
+        </div>
+        <div id="silverPartitionsTable"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GOLD LAYER -->
+    <section id="tab-gold" class="tab-panel hidden">
+      <div class="tab-intro">
+        <div>
+          <h2>Gold Layer · Business KPIs &amp; Executive Reports</h2>
+          <p>Curated analytics calculated exclusively from validated Silver data with executive insights, daily revenue rollups, and customer statistics.</p>
+        </div>
+        <div class="btn-group">
+          <button id="btnOpenGoldReport" class="btn btn-primary btn-sm" type="button">Open HTML Executive Report</button>
+          <button id="btnDownloadGoldJson" class="btn btn-ghost btn-sm" type="button">Download KPI Report JSON</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">Total Revenue</div>
+          <div id="gRevenue" class="kpi-value">$0.00</div>
+          <div class="kpi-sub">Exact Decimal sum</div>
+        </div>
+        <div class="kpi-card accent-teal">
+          <div class="kpi-label">Transactions</div>
+          <div id="gTx" class="kpi-value">0</div>
+          <div class="kpi-sub">Matches Silver sales count</div>
+        </div>
+        <div class="kpi-card accent-purple">
+          <div class="kpi-label">Average Order Value</div>
+          <div id="gAov" class="kpi-value">$0.00</div>
+          <div class="kpi-sub">Revenue / Transactions</div>
+        </div>
+        <div class="kpi-card accent-indigo">
+          <div class="kpi-label">Sales Customers</div>
+          <div id="gSalesCust" class="kpi-value">0</div>
+          <div class="kpi-sub">Unique buyers</div>
+        </div>
+        <div class="kpi-card accent-amber">
+          <div class="kpi-label">Customer Master</div>
+          <div id="gCustMaster" class="kpi-value">0</div>
+          <div class="kpi-sub">Silver profiles</div>
+        </div>
+        <div class="kpi-card accent-teal">
+          <div class="kpi-label">Peak Revenue Day</div>
+          <div id="gPeakDay" class="kpi-value kpi-sm">—</div>
+          <div id="gPeakDaySub" class="kpi-sub">$0.00</div>
+        </div>
+      </div>
+
+      <!-- Executive Highlights -->
+      <div class="panel exec-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Executive Summary Insights</h3>
+            <p class="panel-sub">Key takeaways compiled automatically from Gold layer aggregations</p>
+          </div>
+          <span class="badge badge-purple">SILVER-VERIFIED</span>
+        </div>
+        <ul id="execHighlights" class="highlights-list"></ul>
+      </div>
+
+      <!-- Gold Charts -->
+      <div class="charts-grid">
+        <div class="panel chart-span-2">
+          <div class="panel-head">
+            <div>
+              <h3>Daily Revenue Bar Chart</h3>
+              <p class="panel-sub">Revenue totals per business date</p>
+            </div>
+          </div>
+          <div id="goldDailyBarChart" class="chart-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Category Revenue Share</h3>
+              <p class="panel-sub">Doughnut distribution across categories</p>
+            </div>
+          </div>
+          <div id="goldCategoryDonut" class="chart-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Customer-Wise Sales (Top 10)</h3>
+              <p class="panel-sub">Total spend per customer</p>
+            </div>
+          </div>
+          <div id="goldCustomerChart" class="chart-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Customer City Distribution</h3>
+              <p class="panel-sub">Profiles per city in Silver customer master</p>
+            </div>
+          </div>
+          <div id="goldCityDistChart" class="chart-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Customer Segment Mix</h3>
+              <p class="panel-sub">Distribution across customer segments</p>
+            </div>
+          </div>
+          <div id="goldSegmentDonut" class="chart-box"></div>
+        </div>
+      </div>
+
+      <!-- Daily Revenue Summary Table -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Daily Revenue Summary</h3>
+            <p class="panel-sub">Date-by-date revenue and transaction volume</p>
+          </div>
+        </div>
+        <div id="goldDailyTable"></div>
+      </div>
+
+      <!-- Customer Statistics Table -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Customer Statistics</h3>
+            <p class="panel-sub">Customer spend, order count, average order value, city, and segment</p>
+          </div>
+          <input id="goldCustomerSearch" class="search-input" type="search" placeholder="Search customer, city, segment…" />
+        </div>
+        <div id="goldCustomerTable"></div>
+      </div>
+
+      <!-- Category Performance & Artifacts -->
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Category Performance</h3>
+          <div id="goldCategoryTable"></div>
+        </div>
+        <div class="panel">
+          <h3>Published Gold Artifacts</h3>
+          <div id="goldArtifactsTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DATA LINEAGE -->
+    <section id="tab-lineage" class="tab-panel hidden">
+      <div class="tab-intro">
+        <div>
+          <h2>Data Lineage &amp; Execution Audit</h2>
+          <p>End-to-end traceability linking every source file through Bronze ingestion, Silver validation &amp; partitioning, Rejected isolation, and Gold outputs.</p>
+        </div>
+        <select id="lineageRunSelect" class="select-input select-wide"></select>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Interactive Medallion Lineage Graph</h3>
+            <p id="lineageGraphSub" class="panel-sub">Select any execution above to trace its exact files, counts, and status</p>
+          </div>
+          <span id="lineageGraphStatus" class="badge badge-teal">SUCCESS</span>
+        </div>
+        <div id="lineageSvgWrap" class="lineage-svg-wrap"></div>
+        <div id="lineageStageDetails" class="lineage-details-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>All Pipeline Executions</h3>
+            <p class="panel-sub">Click any row to inspect its lineage graph and audit metadata</p>
+          </div>
+          <input id="lineageSearch" class="search-input" type="search" placeholder="Search execution ID, file, dataset…" />
+        </div>
+        <div id="lineageHistoryTable"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: REJECTED RECORDS -->
+    <section id="tab-rejected" class="tab-panel hidden">
+      <div class="tab-intro">
+        <div>
+          <h2>Rejected Records &amp; Duplicate Audit</h2>
+          <p>Invalid rows are strictly isolated from Silver and Gold calculations with exact validation error reasons preserved for auditing.</p>
+        </div>
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" data-reject-view="invalid" type="button">Invalid Rejected</button>
+          <button class="seg-btn" data-reject-view="duplicates" type="button">Duplicate Records</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid kpi-4">
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">Total Input (Latest)</div>
+          <div id="rjInput" class="kpi-value">0</div>
+          <div class="kpi-sub">Bronze records ingested</div>
+        </div>
+        <div class="kpi-card accent-teal">
+          <div class="kpi-label">Valid Silver (Latest)</div>
+          <div id="rjValid" class="kpi-value">0</div>
+          <div class="kpi-sub">Passed all quality rules</div>
+        </div>
+        <div class="kpi-card accent-rose">
+          <div class="kpi-label">Invalid Rejected</div>
+          <div id="rjInvalid" class="kpi-value">0</div>
+          <div class="kpi-sub">Schema / value failures</div>
+        </div>
+        <div class="kpi-card accent-amber">
+          <div class="kpi-label">Duplicates Removed</div>
+          <div id="rjDup" class="kpi-value">0</div>
+          <div class="kpi-sub">Kept first occurrence</div>
+        </div>
+      </div>
+
+      <div id="reconcileCard" class="reconcile-banner"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 id="rejectedTableTitle">Invalid Rejected Records</h3>
+            <p id="rejectedTableSub" class="panel-sub">Formatted audit view with original field values and validation error tags</p>
+          </div>
+          <div class="table-controls">
+            <select id="rejectedScope" class="select-input">
+              <option value="latest">Latest Runs Only</option>
+              <option value="all">All Historical Runs</option>
+            </select>
+            <select id="rejectedDatasetFilter" class="select-input">
+              <option value="all">All Datasets</option>
+              <option value="sales">Sales</option>
+              <option value="customers">Customers</option>
+            </select>
+            <input id="rejectedSearch" class="search-input" type="search" placeholder="Search ID, customer, error…" />
+          </div>
+        </div>
+        <div id="rejectedRecordsTable"></div>
+        <div id="rejectedPagination" class="pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Automated Medallion Pipeline · Bronze → Silver → Gold · AWS-Compatible &amp; Local S3-Compatible Architecture</div>
+    <div id="footerMeta" class="muted small"></div>
+  </footer>
+
+  <!-- Floating Tooltip for Interactive Charts -->
+  <div id="chartTooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

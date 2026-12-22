@@ -1,0 +1,125 @@
+{
+  "Comment": "Automated Bronze-Silver-Gold pipeline with lineage and failure capture",
+  "StartAt": "BronzeIngestion",
+  "States": {
+    "BronzeIngestion": {
+      "Type": "Task",
+      "Resource": "${BronzeFunctionArn}",
+      "ResultPath": "$.bronze",
+      "Parameters": {
+        "bucket.$": "$.bucket",
+        "key.$": "$.key",
+        "execution_id.$": "$$.Execution.Id"
+      },
+      "Next": "SilverTransformation",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "PrepareFailureLineage"
+        }
+      ]
+    },
+    "SilverTransformation": {
+      "Type": "Task",
+      "Resource": "${SilverFunctionArn}",
+      "Parameters": {
+        "bucket.$": "$.bronze.bucket",
+        "bronze_key.$": "$.bronze.bronze_key",
+        "filename.$": "$.bronze.filename",
+        "execution_id.$": "$.bronze.execution_id",
+        "source_key.$": "$.bronze.source_key"
+      },
+      "ResultPath": "$.silver",
+      "Next": "GoldKPI",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "PrepareFailureLineage"
+        }
+      ]
+    },
+    "GoldKPI": {
+      "Type": "Task",
+      "Resource": "${GoldFunctionArn}",
+      "Parameters": {
+        "bucket.$": "$.silver.bucket",
+        "dataset.$": "$.silver.dataset",
+        "silver_key.$": "$.silver.silver_key",
+        "source_key.$": "$.silver.source_key",
+        "bronze_key.$": "$.silver.bronze_key",
+        "execution_id.$": "$.silver.execution_id",
+        "input_record_count.$": "$.silver.input_record_count",
+        "valid_record_count.$": "$.silver.valid_record_count",
+        "rejected_record_count.$": "$.silver.rejected_record_count",
+        "duplicate_record_count.$": "$.silver.duplicate_record_count",
+        "missing_value_ratio.$": "$.silver.missing_value_ratio",
+        "rejected_key.$": "$.silver.rejected_key",
+        "filename.$": "$.silver.filename"
+      },
+      "ResultPath": "$.gold",
+      "Next": "PrepareSuccessLineage",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "PrepareFailureLineage"
+        }
+      ]
+    },
+    "PrepareSuccessLineage": {
+      "Type": "Pass",
+      "Parameters": {
+        "bucket.$": "$.gold.bucket",
+        "execution_id.$": "$.gold.execution_id",
+        "status": "SUCCESS",
+        "source_key.$": "$.gold.source_key",
+        "bronze_key.$": "$.gold.bronze_key",
+        "silver_key.$": "$.gold.silver_key",
+        "rejected_key.$": "$.gold.rejected_key",
+        "kpi_summary_key.$": "$.gold.kpi_summary_key",
+        "dashboard_key.$": "$.gold.dashboard_key",
+        "dataset.$": "$.gold.dataset",
+        "input_record_count.$": "$.gold.input_record_count",
+        "valid_record_count.$": "$.gold.valid_record_count",
+        "rejected_record_count.$": "$.gold.rejected_record_count",
+        "duplicate_record_count.$": "$.gold.duplicate_record_count",
+        "missing_value_ratio.$": "$.gold.missing_value_ratio"
+      },
+      "Next": "RecordSuccessLineage"
+    },
+    "RecordSuccessLineage": {
+      "Type": "Task",
+      "Resource": "${LineageFunctionArn}",
+      "End": true
+    },
+    "PrepareFailureLineage": {
+      "Type": "Pass",
+      "Parameters": {
+        "bucket.$": "$.bucket",
+        "execution_id.$": "$$.Execution.Id",
+        "status": "FAILED",
+        "source_key.$": "$.key",
+        "error.$": "$.failure"
+      },
+      "Next": "RecordFailureLineage"
+    },
+    "RecordFailureLineage": {
+      "Type": "Task",
+      "Resource": "${LineageFunctionArn}",
+      "Next": "PipelineFailed"
+    },
+    "PipelineFailed": {
+      "Type": "Fail",
+      "Error": "MedallionPipelineFailed",
+      "Cause": "A pipeline task failed. See CloudWatch logs and the S3 lineage record."
+    }
+  }
+}

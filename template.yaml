@@ -1,0 +1,303 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Automated Medallion Pattern Data Ingestion and Lineage Pipeline
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Globally unique S3 bucket name for this project.
+    AllowedPattern: '^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$'
+  MissingValueThreshold:
+    Type: Number
+    Default: 0.20
+    MinValue: 0
+    MaxValue: 1
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 60
+    MemorySize: 256
+    CodeUri: src/
+    Environment:
+      Variables:
+        DATA_BUCKET: !Ref DataBucket
+        STORAGE_MODE: aws
+        MISSING_VALUE_THRESHOLD: !Ref MissingValueThreshold
+        LOG_LEVEL: INFO
+
+Resources:
+  DataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      NotificationConfiguration:
+        EventBridgeConfiguration:
+          EventBridgeEnabled: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+
+  BronzeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-BronzeIngestion'
+      Handler: bronze.lambda_handler
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: [s3:GetObject]
+              Resource: !Sub '${DataBucket.Arn}/incoming/*'
+            - Effect: Allow
+              Action: [s3:PutObject]
+              Resource: !Sub '${DataBucket.Arn}/bronze/*'
+
+  SilverFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-SilverTransformation'
+      Handler: silver.lambda_handler
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: [s3:GetObject]
+              Resource: !Sub '${DataBucket.Arn}/bronze/*'
+            - Effect: Allow
+              Action: [s3:PutObject]
+              Resource:
+                - !Sub '${DataBucket.Arn}/silver/*'
+                - !Sub '${DataBucket.Arn}/rejected/*'
+
+  GoldFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-GoldKPI'
+      Handler: gold.lambda_handler
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: [s3:GetObject]
+              Resource: !Sub '${DataBucket.Arn}/silver/*'
+            - Effect: Allow
+              Action: [s3:PutObject]
+              Resource: !Sub '${DataBucket.Arn}/gold/*'
+
+  LineageFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-LineageTracking'
+      Handler: lineage.lambda_handler
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: [s3:PutObject]
+              Resource: !Sub '${DataBucket.Arn}/lineage/*'
+
+  StateMachineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: states.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: InvokePipelineLambdas
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [lambda:InvokeFunction]
+                Resource:
+                  - !GetAtt BronzeFunction.Arn
+                  - !GetAtt SilverFunction.Arn
+                  - !GetAtt GoldFunction.Arn
+                  - !GetAtt LineageFunction.Arn
+
+  MedallionStateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: !Sub '${AWS::StackName}-MedallionWorkflow'
+      StateMachineType: STANDARD
+      RoleArn: !GetAtt StateMachineRole.Arn
+      DefinitionString: !Sub
+        - |
+          {
+            "Comment": "Automated Bronze-Silver-Gold ETL with lineage",
+            "StartAt": "BronzeIngestion",
+            "States": {
+              "BronzeIngestion": {
+                "Type": "Task",
+                "Resource": "${BronzeArn}",
+                "Parameters": {
+                  "bucket.$": "$.bucket",
+                  "key.$": "$.key",
+                  "execution_id.$": "$$.Execution.Id"
+                },
+                "ResultPath": "$.bronze",
+                "Next": "SilverTransformation",
+                "Catch": [{"ErrorEquals":["States.ALL"],"ResultPath":"$.failure","Next":"PrepareFailureLineage"}]
+              },
+              "SilverTransformation": {
+                "Type": "Task",
+                "Resource": "${SilverArn}",
+                "Parameters": {
+                  "bucket.$": "$.bronze.bucket",
+                  "bronze_key.$": "$.bronze.bronze_key",
+                  "filename.$": "$.bronze.filename",
+                  "execution_id.$": "$.bronze.execution_id",
+                  "source_key.$": "$.bronze.source_key"
+                },
+                "ResultPath": "$.silver",
+                "Next": "GoldKPI",
+                "Catch": [{"ErrorEquals":["States.ALL"],"ResultPath":"$.failure","Next":"PrepareFailureLineage"}]
+              },
+              "GoldKPI": {
+                "Type": "Task",
+                "Resource": "${GoldArn}",
+                "Parameters": {
+                  "bucket.$": "$.silver.bucket",
+                  "dataset.$": "$.silver.dataset",
+                  "filename.$": "$.silver.filename",
+                  "silver_key.$": "$.silver.silver_key",
+                  "source_key.$": "$.silver.source_key",
+                  "bronze_key.$": "$.silver.bronze_key",
+                  "execution_id.$": "$.silver.execution_id",
+                  "input_record_count.$": "$.silver.input_record_count",
+                  "valid_record_count.$": "$.silver.valid_record_count",
+                  "rejected_record_count.$": "$.silver.rejected_record_count",
+                  "duplicate_record_count.$": "$.silver.duplicate_record_count",
+                  "missing_value_ratio.$": "$.silver.missing_value_ratio",
+                  "rejected_key.$": "$.silver.rejected_key"
+                },
+                "ResultPath": "$.gold",
+                "Next": "PrepareSuccessLineage",
+                "Catch": [{"ErrorEquals":["States.ALL"],"ResultPath":"$.failure","Next":"PrepareFailureLineage"}]
+              },
+              "PrepareSuccessLineage": {
+                "Type": "Pass",
+                "Parameters": {
+                  "bucket.$": "$.gold.bucket",
+                  "execution_id.$": "$.gold.execution_id",
+                  "status": "SUCCESS",
+                  "source_key.$": "$.gold.source_key",
+                  "bronze_key.$": "$.gold.bronze_key",
+                  "silver_key.$": "$.gold.silver_key",
+                  "rejected_key.$": "$.gold.rejected_key",
+                  "kpi_summary_key.$": "$.gold.kpi_summary_key",
+                  "dashboard_key.$": "$.gold.dashboard_key",
+                  "dataset.$": "$.gold.dataset",
+                  "input_record_count.$": "$.gold.input_record_count",
+                  "valid_record_count.$": "$.gold.valid_record_count",
+                  "rejected_record_count.$": "$.gold.rejected_record_count",
+                  "duplicate_record_count.$": "$.gold.duplicate_record_count",
+                  "missing_value_ratio.$": "$.gold.missing_value_ratio"
+                },
+                "Next": "RecordSuccessLineage"
+              },
+              "RecordSuccessLineage": {
+                "Type": "Task",
+                "Resource": "${LineageArn}",
+                "End": true
+              },
+              "PrepareFailureLineage": {
+                "Type": "Pass",
+                "Parameters": {
+                  "bucket.$": "$.bucket",
+                  "execution_id.$": "$$.Execution.Id",
+                  "status": "FAILED",
+                  "source_key.$": "$.key",
+                  "error.$": "$.failure"
+                },
+                "Next": "RecordFailureLineage"
+              },
+              "RecordFailureLineage": {
+                "Type": "Task",
+                "Resource": "${LineageArn}",
+                "Next": "PipelineFailed"
+              },
+              "PipelineFailed": {
+                "Type": "Fail",
+                "Error": "MedallionPipelineFailed",
+                "Cause": "A pipeline task failed. Check CloudWatch and the S3 lineage record."
+              }
+            }
+          }
+        - BronzeArn: !GetAtt BronzeFunction.Arn
+          SilverArn: !GetAtt SilverFunction.Arn
+          GoldArn: !GetAtt GoldFunction.Arn
+          LineageArn: !GetAtt LineageFunction.Arn
+
+  EventBridgeInvokeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: StartMedallionStateMachine
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [states:StartExecution]
+                Resource: !Ref MedallionStateMachine
+
+  IncomingObjectRule:
+    Type: AWS::Events::Rule
+    DependsOn: DataBucket
+    Properties:
+      Description: Start the Medallion workflow for new objects under incoming/
+      EventPattern:
+        source: [aws.s3]
+        detail-type: [Object Created]
+        detail:
+          bucket:
+            name: [!Ref BucketName]
+          object:
+            key:
+              - prefix: incoming/
+      State: ENABLED
+      Targets:
+        - Id: StartMedallionWorkflow
+          Arn: !Ref MedallionStateMachine
+          RoleArn: !GetAtt EventBridgeInvokeRole.Arn
+          InputTransformer:
+            InputPathsMap:
+              bucket: $.detail.bucket.name
+              key: $.detail.object.key
+            InputTemplate: '{"bucket":<bucket>,"key":<key>}'
+
+Outputs:
+  BucketName:
+    Description: S3 bucket for incoming and medallion data
+    Value: !Ref DataBucket
+  StateMachineArn:
+    Description: Step Functions state machine ARN
+    Value: !Ref MedallionStateMachine
+  BronzeLambdaArn:
+    Value: !GetAtt BronzeFunction.Arn
+  SilverLambdaArn:
+    Value: !GetAtt SilverFunction.Arn
+  GoldLambdaArn:
+    Value: !GetAtt GoldFunction.Arn
+  LineageLambdaArn:
+    Value: !GetAtt LineageFunction.Arn

@@ -1,0 +1,551 @@
+transaction_id,customer,amount,date,category,city,payment_method
+TX1001,Vikram,13778.46,2026-11-29,Electronics,Pune,Credit Card
+TX1002,Shaurya Mehta,6168.76,2026-12-15,Sports & Outdoors,Mumbai,UPI
+TX1003,Teja,5665.06,2026-12-11,Home & Living,Vijayawada,Debit Card
+TX1004,Naveen,2604.80,2026-12-04,Fashion,Pune,Credit Card
+TX1005,Srinivas Agarwal,1255.29,2026-12-10,Groceries,Coimbatore,Wallet
+TX1006,Revathi Natarajan,1540.88,2026-12-13,Groceries,Unknown,Wallet
+TX1007,Gayathri Menon,1562.92,2026-12-22,Health & Beauty,Coimbatore,Credit Card
+TX1008,Rajesh Subramanian,11060.15,2026-12-16,Electronics,Chennai,Credit Card
+TX1009,Ravi,657.47,2026-11-26,Books & Stationery,Hyderabad,UPI
+TX1010,Sandeep,3684.02,2026-12-01,Electronics,Vijayawada,UPI
+TX1011,Ayaan Agarwal,5259.56,2026-12-13,Sports & Outdoors,Bengaluru,UPI
+TX1012,Kavya,3272.93,2026-12-12,Sports & Outdoors,Vijayawada,UPI
+TX1013,Aditya Prasad,5676.69,2026-11-24,Sports & Outdoors,Coimbatore,UPI
+TX1014,Manoj,1471.28,2026-11-24,Groceries,Bengaluru,UPI
+TX1015,Sowmya Desai,2557.56,2026-11-28,Groceries,Ahmedabad,Credit Card
+TX1016,Kiran,1719.12,2026-12-04,Home & Living,Warangal,Wallet
+TX1017,Neha Subramanian,495.73,2026-12-17,Groceries,Vijayawada,Wallet
+TX9001,Ravi,not_a_number,2026-12-16,Electronics,Hyderabad,UPI
+TX1018,Kumar,2113.06,2026-11-28,Fashion,Chennai,UPI
+TX1019,Swathi,5870.99,2026-12-01,Electronics,Hyderabad,UPI
+TX1020,Vasudha Murthy,1706.62,2026-11-28,Health & Beauty,Warangal,Debit Card
+TX1021,Chitra Natarajan,4684.60,2026-12-06,Fashion,Unknown,Debit Card
+TX1022,Sai Kulkarni,1889.18,2026-12-05,Fashion,Bengaluru,Credit Card
+TX1023,Deepika Joshi,2481.52,2026-11-26,Electronics,Visakhapatnam,UPI
+TX1024,Divya,9358.38,2026-12-02,Electronics,Chennai,Credit Card
+TX1025,Sai Kulkarni,2423.25,2026-12-05,Home & Living,Bengaluru,Credit Card
+TX1026,Ishaan Murthy,1917.73,2026-12-09,Groceries,Chennai,Credit Card
+TX1027,Keerthi,4755.02,2026-12-06,Fashion,Vijayawada,Wallet
+TX1028,Arjun,1214.95,2026-12-14,Groceries,Bengaluru,Credit Card
+TX1029,Meena,811.68,2026-12-15,Books & Stationery,Hyderabad,Credit Card
+TX1030,Sai,6713.01,2026-12-01,Home & Living,Hyderabad,UPI
+TX1031,Padma Krishnan,9986.85,2026-12-06,Electronics,Hyderabad,UPI
+TX1032,Kavya Sharma,3317.63,2026-12-06,Fashion,Vijayawada,UPI
+TX1033,Nithya,2452.97,2026-12-05,Groceries,Pune,UPI
+TX1034,Ishaan Natarajan,12147.80,2026-12-14,Electronics,Ahmedabad,UPI
+TX9002,,1500.00,2026-12-16,Fashion,Chennai,Credit Card
+TX1035,Aparna Desai,866.62,2026-12-20,Health & Beauty,Warangal,Debit Card
+TX1036,Pari Desai,3627.37,2026-11-24,Fashion,Kochi,UPI
+TX1037,Shaurya Sharma,612.12,2026-11-30,Groceries,Coimbatore,UPI
+TX1038,Aarohi Krishnan,6639.65,2026-11-26,Home & Living,Ahmedabad,UPI
+TX1039,Sai Kulkarni,3434.68,2026-11-27,Sports & Outdoors,Bengaluru,Debit Card
+TX1040,Shilpa Verma,10032.05,2026-12-22,Electronics,Chennai,Credit Card
+TX1041,Padma Agarwal,7541.64,2026-11-24,Electronics,Delhi,UPI
+TX1042,Arjun Rao,980.38,2026-12-02,Books & Stationery,Bengaluru,Credit Card
+TX1043,Ramesh Patel,8997.52,2026-12-05,Electronics,Visakhapatnam,Credit Card
+TX1044,Padma Bose,1027.06,2026-12-09,Health & Beauty,Delhi,Net Banking
+TX1045,Deepika Prasad,6734.58,2026-12-03,Home & Living,Chennai,UPI
+TX1046,Ayaan Agarwal,1648.35,2026-11-24,Fashion,Bengaluru,UPI
+TX1047,Akhil,1982.73,2026-12-03,Fashion,Hyderabad,Credit Card
+TX1048,Karthik Mehta,2432.87,2026-11-24,Home & Living,Coimbatore,UPI
+TX1049,Sowmya Patel,1851.88,2026-12-11,Home & Living,Mumbai,UPI
+TX1050,Meera Joshi,6633.27,2026-12-20,Home & Living,Ahmedabad,Credit Card
+TX1051,Ravi,4378.49,2026-12-14,Electronics,Hyderabad,Net Banking
+,Kumar,2450.00,2026-12-15,Groceries,Chennai,UPI
+TX1052,Priya,10052.64,2026-12-14,Electronics,Hyderabad,UPI
+TX1053,Harsha,3098.25,2026-12-14,Electronics,Warangal,Debit Card
+TX1054,Manoj,2095.07,2026-11-26,Fashion,Bengaluru,UPI
+TX1055,Myra Subramanian,1331.96,2026-11-30,Books & Stationery,Unknown,Wallet
+TX1056,Rajesh Subramanian,1312.65,2026-12-07,Groceries,Chennai,Net Banking
+TX1057,Deepika Sastry,1771.87,2026-11-25,Fashion,Pune,Credit Card
+TX1058,Ravi,1267.91,2026-11-25,Groceries,Hyderabad,UPI
+TX1059,Ramesh Naidu,2710.21,2026-12-04,Electronics,Ahmedabad,Net Banking
+TX1060,Priya,2951.99,2026-12-04,Electronics,Hyderabad,UPI
+TX1061,Priya,5107.98,2026-12-20,Electronics,Hyderabad,Debit Card
+TX1062,Nikhil Murthy,708.43,2026-12-11,Books & Stationery,Pune,Wallet
+TX1063,Deepika Prasad,2944.36,2026-12-15,Fashion,Chennai,Credit Card
+TX1064,Mahesh Reddy,4158.14,2026-12-10,Sports & Outdoors,Mumbai,Credit Card
+TX1065,Sowmya Patel,1239.73,2026-11-25,Groceries,Mumbai,UPI
+TX1066,Rajesh Subramanian,308.37,2026-12-16,Groceries,Chennai,Credit Card
+TX1067,Sowmya Desai,1413.33,2026-12-04,Health & Beauty,Ahmedabad,UPI
+TX1068,Shreya Joshi,12129.37,2026-12-08,Electronics,Hyderabad,Credit Card
+TX9004,Priya,-450.00,2026-12-14,Fashion,Hyderabad,Debit Card
+TX1069,Pari Varma,4672.79,2026-12-10,Fashion,Chennai,Debit Card
+TX1070,Mahesh Reddy,634.33,2026-12-17,Groceries,Mumbai,Net Banking
+TX1071,Divya,1158.82,2026-12-01,Fashion,Chennai,Debit Card
+TX1072,Vihaan Malhotra,8632.38,2026-11-24,Electronics,Ahmedabad,UPI
+TX1073,Aadhya Agarwal,3261.50,2026-12-04,Electronics,Warangal,Credit Card
+TX1074,Karthik Das,11478.94,2026-12-17,Electronics,Coimbatore,UPI
+TX1075,Kumar,5286.58,2026-12-05,Home & Living,Chennai,Credit Card
+TX1076,Naresh Sastry,1521.08,2026-12-07,Fashion,Vijayawada,UPI
+TX1077,Neha Kulkarni,2057.08,2026-12-06,Groceries,Warangal,UPI
+TX1078,Vasudha Bose,7849.77,2026-11-28,Home & Living,Delhi,Credit Card
+TX1079,Ravi,989.94,2026-11-29,Groceries,Hyderabad,Net Banking
+TX1080,Mahesh Desai,1474.94,2026-12-02,Home & Living,Pune,Debit Card
+TX1081,Pari Choudhary,8712.45,2026-12-22,Electronics,Kochi,Credit Card
+TX1082,Priya,13345.01,2026-12-12,Electronics,Hyderabad,Credit Card
+TX1083,Anil,1253.04,2026-11-25,Books & Stationery,Warangal,Net Banking
+TX1084,Atharv Banerjee,4555.27,2026-11-26,Electronics,Kochi,Credit Card
+TX1085,Neha Subramanian,1997.18,2026-11-29,Sports & Outdoors,Vijayawada,Credit Card
+TX9005,Anil,3200.00,2026-13-45,Home & Living,Warangal,Net Banking
+TX1086,Myra Naidu,2799.98,2026-11-26,Home & Living,Kochi,UPI
+TX1087,Swathi,5276.43,2026-12-02,Electronics,Hyderabad,UPI
+TX1088,Riya Natarajan,8415.84,2026-11-28,Electronics,Vijayawada,Wallet
+TX1089,Aditya Prasad,4859.79,2026-12-18,Home & Living,Coimbatore,Debit Card
+TX1090,Ravi,10336.56,2026-12-15,Electronics,Hyderabad,Credit Card
+TX1091,Myra Naidu,1836.02,2026-12-04,Groceries,Kochi,Wallet
+TX1092,Padma Agarwal,700.74,2026-11-25,Groceries,Delhi,UPI
+TX1093,Anil,2509.96,2026-11-26,Fashion,Warangal,Debit Card
+TX1094,Anil,3801.30,2026-11-28,Fashion,Warangal,Credit Card
+TX1095,Reyansh Menon,503.79,2026-11-25,Groceries,Pune,UPI
+TX1096,Ishaan Mehta,5711.50,2026-12-10,Sports & Outdoors,Delhi,Credit Card
+TX1097,Sravani Choudhary,8101.77,2026-12-06,Home & Living,Hyderabad,UPI
+TX1098,Navya Choudhary,5825.70,2026-12-06,Home & Living,Mumbai,Credit Card
+TX1099,Aditya Bose,989.94,2026-11-24,Groceries,Vijayawada,Credit Card
+TX1100,Kiran,812.98,2026-11-26,Fashion,Warangal,Credit Card
+TX1101,Navya Prasad,495.47,2026-11-27,Groceries,Coimbatore,Wallet
+TX1102,Siddharth Reddy,978.86,2026-12-10,Fashion,Coimbatore,Credit Card
+TX9006,Sandeep,,2026-12-10,Electronics,Vijayawada,UPI
+TX1103,Sowmya Sastry,7079.10,2026-12-22,Home & Living,Ahmedabad,Credit Card
+TX1104,Yash Kulkarni,3100.07,2026-12-20,Home & Living,Delhi,Debit Card
+TX1105,Karthik Patel,6210.06,2026-12-03,Home & Living,Warangal,Wallet
+TX1106,Suresh Rao,10186.19,2026-12-15,Electronics,Chennai,Credit Card
+TX1107,Arjun Murthy,802.21,2026-12-17,Groceries,Pune,UPI
+TX1108,Reyansh Menon,851.14,2026-12-04,Sports & Outdoors,Pune,Debit Card
+TX1109,Harini Murthy,5632.79,2026-11-28,Home & Living,Chennai,Wallet
+TX1110,Pooja,9118.98,2026-12-07,Electronics,Chennai,Credit Card
+TX1111,Ananya Rao,1624.79,2026-12-07,Health & Beauty,Ahmedabad,Debit Card
+TX1112,Ravi,4862.05,2026-12-04,Sports & Outdoors,Hyderabad,Debit Card
+TX1113,Ananya Subramanian,6981.59,2026-12-16,Electronics,Delhi,Credit Card
+TX1114,Navya Sharma,3438.17,2026-11-27,Home & Living,Warangal,UPI
+TX1115,Navya Das,8164.44,2026-12-06,Electronics,Delhi,UPI
+TX1116,Ravi,9519.19,2026-12-17,Electronics,Hyderabad,Debit Card
+TX1117,Navya Murthy,1209.11,2026-12-01,Fashion,Visakhapatnam,Debit Card
+TX1118,Ravi,2573.22,2026-12-05,Fashion,Hyderabad,Credit Card
+TX1119,Chitra Das,1228.97,2026-12-05,Fashion,Ahmedabad,UPI
+TX9007,Meena,1890.00,12/08/2026,Health & Beauty,Hyderabad,Wallet
+TX1120,Neha Subramanian,7948.23,2026-12-07,Electronics,Vijayawada,Debit Card
+TX1121,Ananya Pillai,6960.97,2026-12-16,Home & Living,Warangal,Credit Card
+TX1122,Padma Agarwal,9172.44,2026-12-20,Electronics,Delhi,UPI
+TX1123,Myra Pillai,1556.36,2026-12-04,Health & Beauty,Vijayawada,Wallet
+TX1124,Ishaan Das,11918.68,2026-12-10,Electronics,Vijayawada,UPI
+TX1125,Aditya Joshi,9744.08,2026-12-04,Electronics,Pune,UPI
+TX1126,Shreya Iyer,4980.47,2026-12-13,Electronics,Visakhapatnam,Debit Card
+TX1127,Mahesh Bose,4650.07,2026-12-20,Home & Living,Bengaluru,Net Banking
+TX1128,Aparna Kulkarni,2447.20,2026-12-04,Health & Beauty,Kochi,Credit Card
+TX1129,Ananya Sharma,4602.88,2026-11-26,Fashion,Kochi,UPI
+TX1130,Ramesh Naidu,809.09,2026-12-09,Groceries,Ahmedabad,Credit Card
+TX1131,Rahul,13838.16,2026-11-28,Electronics,Warangal,UPI
+TX1132,Sai Das,1471.50,2026-12-13,Books & Stationery,Visakhapatnam,Debit Card
+TX1133,Divya,5340.78,2026-12-15,Electronics,Chennai,UPI
+TX1134,Vasudha Murthy,1016.13,2026-11-23,Groceries,Warangal,Wallet
+TX1135,Kumar,4773.37,2026-12-07,Electronics,Chennai,Debit Card
+TX1136,Nikhil Banerjee,552.96,2026-12-11,Groceries,Kochi,Credit Card
+TX9008,Arjun,N/A,2026-12-09,Sports & Outdoors,Bengaluru,Credit Card
+TX1137,Lavanya Patel,665.42,2026-12-10,Books & Stationery,Pune,Debit Card
+TX1138,Ravi,3616.38,2026-12-14,Fashion,Hyderabad,UPI
+TX1139,Ananya Patel,6331.34,2026-12-18,Electronics,Vijayawada,Credit Card
+TX1140,Dinesh Nair,4592.06,2026-12-19,Fashion,Hyderabad,Debit Card
+TX1141,Navya Murthy,12473.62,2026-12-22,Electronics,Visakhapatnam,Net Banking
+TX1142,Vikram,6146.11,2026-12-10,Sports & Outdoors,Pune,UPI
+TX1143,Aparna Murthy,2263.15,2026-12-10,Fashion,Bengaluru,UPI
+TX1144,Ramesh Patel,1089.08,2026-11-29,Home & Living,Visakhapatnam,Debit Card
+TX1145,Dinesh Nair,1415.97,2026-12-09,Home & Living,Hyderabad,UPI
+TX1146,Deepika Raju,4934.15,2026-12-03,Home & Living,Bengaluru,Credit Card
+TX1147,Nikhil Krishnan,2478.94,2026-11-23,Fashion,Vijayawada,Credit Card
+TX1148,Harini Joshi,4094.19,2026-12-13,Electronics,Chennai,Net Banking
+TX1149,Kiran,5592.94,2026-12-12,Fashion,Warangal,Credit Card
+TX1150,Deepika Bose,1627.49,2026-11-24,Groceries,Visakhapatnam,UPI
+TX1151,Prakash Iyer,1200.59,2026-12-22,Books & Stationery,Visakhapatnam,Debit Card
+TX1152,Lavanya Patel,11512.12,2026-12-08,Electronics,Pune,UPI
+TX1153,Anil,1469.46,2026-12-02,Groceries,Warangal,UPI
+TX9009,Divya,-99.95,2026-12-05,Books & Stationery,Chennai,UPI
+TX1154,Anil,1443.72,2026-12-22,Sports & Outdoors,Warangal,UPI
+TX1155,Vasudha Murthy,1951.93,2026-11-25,Home & Living,Warangal,Credit Card
+TX1156,Revathi Reddy,4131.19,2026-12-15,Sports & Outdoors,Mumbai,Net Banking
+TX1157,Shaurya Mehta,248.63,2026-12-02,Books & Stationery,Mumbai,Debit Card
+TX1158,Chitra Das,1329.18,2026-11-25,Groceries,Ahmedabad,Credit Card
+TX1159,Ravi,510.39,2026-11-28,Groceries,Hyderabad,Credit Card
+TX1160,Priya,7922.01,2026-12-16,Electronics,Hyderabad,Credit Card
+TX1161,Sneha,2163.38,2026-12-17,Health & Beauty,Hyderabad,Debit Card
+TX1162,Chitra Natarajan,2665.28,2026-12-19,Health & Beauty,Unknown,Debit Card
+TX1163,Ananya Menon,1578.61,2026-11-26,Groceries,Hyderabad,UPI
+TX1164,Venkat Krishnan,864.10,2026-11-23,Books & Stationery,Vijayawada,Debit Card
+TX1165,Kumar,3275.77,2026-12-20,Health & Beauty,Chennai,Net Banking
+TX1166,Suresh Reddy,2483.66,2026-11-26,Fashion,Coimbatore,Credit Card
+TX1167,Nithya,5610.92,2026-11-23,Home & Living,Pune,Credit Card
+TX1168,Harsha,9672.68,2026-11-30,Electronics,Warangal,Credit Card
+TX1169,Sravani Choudhary,4771.94,2026-12-20,Sports & Outdoors,Hyderabad,Net Banking
+TX1170,Harini Menon,9205.46,2026-12-05,Electronics,Ahmedabad,UPI
+TX9010,Rahul,2100.00,,Groceries,Warangal,Debit Card
+TX1171,Sandeep,2001.74,2026-12-06,Electronics,Vijayawada,UPI
+TX1172,Pooja,3443.63,2026-12-09,Fashion,Chennai,Credit Card
+TX1173,Sowmya Gupta,10791.19,2026-12-19,Electronics,Bengaluru,Credit Card
+TX1174,Priya,3961.33,2026-12-09,Fashion,Hyderabad,UPI
+TX1175,Rahul,879.55,2026-12-17,Books & Stationery,Warangal,UPI
+TX1176,Atharv Banerjee,1081.25,2026-11-28,Groceries,Kochi,Net Banking
+TX1177,Aparna Murthy,11130.47,2026-12-10,Electronics,Bengaluru,Net Banking
+TX1178,Sandeep,1528.42,2026-12-14,Fashion,Vijayawada,Debit Card
+TX1179,Shaurya Das,8536.41,2026-12-11,Electronics,Warangal,UPI
+TX1180,Priya,4984.60,2026-12-21,Electronics,Hyderabad,Credit Card
+TX1181,Manoj,3673.16,2026-12-21,Fashion,Bengaluru,Debit Card
+TX1182,Ananya Patel,414.73,2026-12-22,Books & Stationery,Vijayawada,Credit Card
+TX1183,Arjun Murthy,3023.55,2026-12-16,Sports & Outdoors,Pune,UPI
+TX1184,Karthik Patel,661.78,2026-12-06,Health & Beauty,Warangal,Net Banking
+TX1185,Nikhil Murthy,1221.46,2026-12-17,Sports & Outdoors,Pune,UPI
+TX1186,Harini Menon,11634.35,2026-11-24,Electronics,Ahmedabad,UPI
+TX1187,Shaurya Varma,805.38,2026-12-11,Books & Stationery,Warangal,UPI
+,,bad_val,2026-12-02,Electronics,Pune,UPI
+TX1188,Aarav Banerjee,1753.20,2026-11-23,Sports & Outdoors,Chennai,Credit Card
+TX1189,Karthik Patel,2361.34,2026-12-07,Health & Beauty,Warangal,Credit Card
+TX1190,Ramesh Patel,912.43,2026-12-12,Groceries,Visakhapatnam,Credit Card
+TX1191,Myra Pillai,1092.20,2026-12-03,Sports & Outdoors,Vijayawada,UPI
+TX1192,Sowmya Desai,287.25,2026-11-27,Groceries,Ahmedabad,UPI
+TX1193,Sravani Malhotra,4507.01,2026-12-05,Fashion,Hyderabad,Credit Card
+TX1194,Kumar,2690.53,2026-12-22,Fashion,Chennai,Debit Card
+TX1195,Sowmya Gupta,13320.90,2026-11-29,Electronics,Bengaluru,Credit Card
+TX1196,Pooja,8179.68,2026-12-16,Electronics,Chennai,UPI
+TX1197,Pranav Patel,2789.70,2026-12-09,Health & Beauty,Mumbai,Credit Card
+TX1198,Revathi Natarajan,491.46,2026-12-01,Groceries,Unknown,UPI
+TX1199,Ravi,5792.28,2026-11-27,Sports & Outdoors,Hyderabad,Credit Card
+TX1200,Neha Choudhary,5807.81,2026-12-21,Home & Living,Hyderabad,UPI
+TX1201,Sandeep,7589.57,2026-12-13,Home & Living,Vijayawada,Credit Card
+TX1202,Anil,1539.82,2026-11-27,Home & Living,Warangal,Debit Card
+TX1203,Sai,1489.26,2026-12-12,Books & Stationery,Hyderabad,UPI
+TX1204,Priya,9528.21,2026-12-17,Electronics,Hyderabad,UPI
+TX9012,Sneha,4120.50,2026-02-29,Fashion,Hyderabad,Credit Card
+TX1205,Ganesh Banerjee,3025.19,2026-12-07,Fashion,Hyderabad,UPI
+TX1206,Shilpa Verma,12718.46,2026-12-20,Electronics,Chennai,UPI
+TX1207,Arjun Banerjee,13500.71,2026-12-20,Electronics,Mumbai,Debit Card
+TX1208,Priya,2267.93,2026-12-19,Health & Beauty,Hyderabad,Wallet
+TX1209,Sai Das,2425.85,2026-12-10,Fashion,Visakhapatnam,Credit Card
+TX1210,Arjun,1404.57,2026-12-15,Fashion,Bengaluru,Debit Card
+TX1211,Revathi Natarajan,781.24,2026-12-04,Health & Beauty,Unknown,UPI
+TX1212,Lakshmi,1388.71,2026-11-30,Health & Beauty,Chennai,UPI
+TX1213,Aditya Iyer,4165.97,2026-12-03,Home & Living,Mumbai,UPI
+TX1214,Chitra Das,2005.85,2026-12-08,Sports & Outdoors,Ahmedabad,Credit Card
+TX1215,Kiran,2092.48,2026-12-02,Health & Beauty,Warangal,UPI
+TX1216,Karthik Das,2300.19,2026-12-19,Groceries,Coimbatore,Net Banking
+TX1217,Priya,2829.46,2026-12-16,Health & Beauty,Hyderabad,Net Banking
+TX1218,Ishaan Natarajan,5424.97,2026-12-04,Sports & Outdoors,Ahmedabad,Credit Card
+TX1219,Lakshmi,899.81,2026-12-02,Groceries,Chennai,Credit Card
+TX1220,Shreya Joshi,1637.16,2026-12-15,Groceries,Hyderabad,UPI
+TX1221,Navya Murthy,3160.81,2026-11-27,Home & Living,Visakhapatnam,Credit Card
+TX9013,Vikram,abc,2026-11-30,Home & Living,Pune,Net Banking
+TX1222,Kavya Sharma,2179.97,2026-12-22,Health & Beauty,Vijayawada,UPI
+TX1223,Anil,1009.25,2026-12-08,Health & Beauty,Warangal,UPI
+TX1224,Shilpa Mehta,1326.30,2026-12-11,Health & Beauty,Coimbatore,Net Banking
+TX1225,Padma Agarwal,2760.48,2026-11-24,Fashion,Delhi,UPI
+TX1226,Navya Sharma,1177.78,2026-12-20,Fashion,Warangal,UPI
+TX1227,Nithya,863.02,2026-11-24,Books & Stationery,Pune,Credit Card
+TX1228,Shilpa Pillai,1485.08,2026-12-03,Sports & Outdoors,Pune,Net Banking
+TX1229,Aparna Murthy,6125.69,2026-11-30,Electronics,Bengaluru,Debit Card
+TX1230,Atharv Banerjee,1793.26,2026-12-18,Home & Living,Kochi,UPI
+TX1231,Shaurya Sharma,2317.98,2026-12-06,Fashion,Coimbatore,UPI
+TX1232,Ramesh Mehta,1051.20,2026-12-10,Groceries,Chennai,Credit Card
+TX1233,Nithya,2873.89,2026-12-06,Health & Beauty,Pune,Debit Card
+TX1234,Gayathri Sastry,4280.27,2026-12-04,Fashion,Warangal,UPI
+TX1235,Gayathri Menon,3561.29,2026-12-21,Electronics,Coimbatore,UPI
+TX1236,Madhav,4999.84,2026-12-02,Home & Living,Bengaluru,UPI
+TX1237,Srinivas Joshi,2914.13,2026-12-18,Health & Beauty,Warangal,UPI
+TX1238,Sravani Choudhary,3343.98,2026-12-17,Home & Living,Hyderabad,UPI
+TX9014,Kavya,-1250.00,2026-11-28,Electronics,Vijayawada,UPI
+TX1239,Navya Choudhary,11181.54,2026-12-08,Electronics,Mumbai,Debit Card
+TX1240,Srinivas Kaur,8608.98,2026-12-05,Electronics,Visakhapatnam,Credit Card
+TX1241,Sravani Sastry,9517.61,2026-11-23,Electronics,Delhi,Net Banking
+TX1242,Sravani Nair,12030.65,2026-12-21,Electronics,Ahmedabad,UPI
+TX1243,Shaurya Varma,4656.41,2026-11-25,Home & Living,Warangal,UPI
+TX1244,Arjun,1401.77,2026-12-03,Health & Beauty,Bengaluru,Credit Card
+TX1245,Sowmya Sastry,577.58,2026-12-11,Groceries,Ahmedabad,Credit Card
+TX1246,Ira Natarajan,2193.18,2026-12-12,Fashion,Ahmedabad,Credit Card
+TX1247,Srinivas Kaur,433.67,2026-12-21,Groceries,Visakhapatnam,UPI
+TX1248,Nikhil Krishnan,1410.70,2026-12-13,Books & Stationery,Vijayawada,Debit Card
+TX1249,Tarun Subramanian,5868.34,2026-12-20,Home & Living,Vijayawada,Credit Card
+TX1250,Navya Prasad,2591.81,2026-12-16,Sports & Outdoors,Coimbatore,Net Banking
+TX1251,Aarav Malhotra,2549.44,2026-12-20,Fashion,Warangal,UPI
+TX1252,Neha Subramanian,3544.86,2026-11-25,Fashion,Vijayawada,UPI
+TX1253,Ananya Pillai,2805.97,2026-12-20,Health & Beauty,Warangal,UPI
+TX1254,Sindhu Pillai,3705.25,2026-12-03,Fashion,Pune,Debit Card
+TX1255,Anil,5228.22,2026-12-17,Sports & Outdoors,Warangal,UPI
+TX9015,   ,860.00,2026-11-27,Groceries,Bengaluru,Wallet
+TX1256,Harini Murthy,1872.72,2026-12-08,Home & Living,Chennai,Credit Card
+TX1257,Mahesh Reddy,5465.97,2026-11-24,Home & Living,Mumbai,UPI
+TX1258,Ishaan Mehta,5542.12,2026-12-20,Home & Living,Delhi,UPI
+TX1259,Rahul,6705.48,2026-11-25,Electronics,Warangal,Credit Card
+TX1260,Gayathri Menon,1603.57,2026-11-25,Health & Beauty,Coimbatore,Debit Card
+TX1261,Myra Naidu,3592.19,2026-12-12,Sports & Outdoors,Kochi,Net Banking
+TX1262,Kumar,1581.56,2026-12-22,Books & Stationery,Chennai,Debit Card
+TX1263,Kumar,1317.75,2026-12-16,Health & Beauty,Chennai,UPI
+TX1264,Sneha,1559.49,2026-12-01,Groceries,Hyderabad,UPI
+TX1265,Anil,1012.04,2026-12-12,Groceries,Warangal,Wallet
+TX1266,Navya Choudhary,1859.33,2026-12-19,Fashion,Mumbai,Credit Card
+TX1267,Padma Nair,7177.30,2026-11-29,Home & Living,Chennai,Credit Card
+TX1268,Rajesh Rao,11372.65,2026-11-24,Electronics,Hyderabad,Credit Card
+TX1269,Shaurya Reddy,1868.27,2026-11-30,Groceries,Hyderabad,Credit Card
+TX1270,Vasudha Murthy,7218.54,2026-12-18,Electronics,Warangal,UPI
+TX1271,Gayathri Menon,2565.47,2026-11-24,Electronics,Coimbatore,Net Banking
+TX1272,Sai,4496.36,2026-12-13,Electronics,Hyderabad,Credit Card
+TX9016,Manoj,1750.00,not-a-date,Sports & Outdoors,Bengaluru,Debit Card
+TX1273,Vikram,1005.07,2026-12-14,Groceries,Pune,UPI
+TX1274,Madhav,1064.91,2026-12-19,Groceries,Bengaluru,UPI
+TX1275,Ishaan Naidu,3744.78,2026-12-18,Fashion,Warangal,Credit Card
+TX1276,Kavya Sharma,4700.66,2026-12-19,Electronics,Vijayawada,UPI
+TX1277,Ramesh Naidu,1440.88,2026-12-17,Health & Beauty,Ahmedabad,Credit Card
+TX1278,Shaurya Raju,7327.08,2026-12-06,Electronics,Delhi,Net Banking
+TX1279,Shaurya Sharma,3027.80,2026-12-02,Electronics,Coimbatore,Credit Card
+TX1280,Riya Natarajan,10650.67,2026-12-15,Electronics,Vijayawada,Debit Card
+TX1281,Lavanya Patel,345.64,2026-11-27,Groceries,Pune,Debit Card
+TX1282,Navya Prasad,5153.20,2026-12-12,Electronics,Coimbatore,Credit Card
+TX1283,Manoj,1103.15,2026-12-11,Groceries,Bengaluru,Credit Card
+TX1284,Meena,1610.13,2026-12-10,Books & Stationery,Hyderabad,Credit Card
+TX1285,Vivaan Das,7107.07,2026-12-15,Home & Living,Unknown,Credit Card
+TX1286,Pooja,1315.36,2026-12-02,Groceries,Chennai,Credit Card
+TX1287,Tarun Joshi,1399.25,2026-12-20,Fashion,Delhi,Debit Card
+TX1288,Karthik Reddy,9058.89,2026-12-21,Electronics,Ahmedabad,Credit Card
+TX1289,Srinivas Kaur,10390.76,2026-12-15,Electronics,Visakhapatnam,UPI
+TX9017,Pooja,null,2026-11-25,Health & Beauty,Chennai,UPI
+TX1290,Padma Nair,7166.80,2026-11-28,Sports & Outdoors,Chennai,Credit Card
+TX1291,Kumar,909.71,2026-12-20,Fashion,Chennai,Net Banking
+TX1292,Harini Murthy,2464.98,2026-11-23,Home & Living,Chennai,Net Banking
+TX1293,Pari Krishnan,8053.63,2026-11-25,Electronics,Chennai,UPI
+TX1294,Ira Sastry,5798.38,2026-12-19,Fashion,Hyderabad,Credit Card
+TX1295,Meena,9669.55,2026-12-04,Electronics,Hyderabad,UPI
+TX1296,Prakash Desai,14514.06,2026-12-12,Electronics,Ahmedabad,Credit Card
+TX1297,Naveen,2824.91,2026-12-11,Health & Beauty,Pune,UPI
+TX1298,Riya Natarajan,1565.93,2026-12-17,Books & Stationery,Vijayawada,UPI
+TX1299,Meera Choudhary,4434.50,2026-12-07,Home & Living,Mumbai,UPI
+TX1300,Venkat Kaur,2792.06,2026-12-11,Sports & Outdoors,Bengaluru,Credit Card
+TX1301,Vasudha Bose,913.83,2026-11-25,Health & Beauty,Delhi,Net Banking
+TX1302,Aparna Murthy,1458.08,2026-12-08,Fashion,Bengaluru,UPI
+TX1303,Kavya Agarwal,5779.36,2026-12-10,Electronics,Mumbai,UPI
+TX1304,Sindhu Sharma,5375.47,2026-12-04,Home & Living,Hyderabad,Debit Card
+TX1305,Pooja,12286.69,2026-12-06,Electronics,Chennai,UPI
+TX1306,Pari Naidu,3555.82,2026-11-27,Fashion,Kochi,Debit Card
+,Sai,5300.00,2026-11-24,Electronics,Hyderabad,Credit Card
+TX1307,Navya Prasad,7335.42,2026-12-18,Electronics,Coimbatore,UPI
+TX1308,Arjun Murthy,10253.44,2026-11-27,Electronics,Pune,Credit Card
+TX1309,Shaurya Sharma,876.53,2026-12-05,Fashion,Coimbatore,Credit Card
+TX1310,Deepika Raju,1092.21,2026-12-18,Groceries,Bengaluru,Credit Card
+TX1311,Sindhu Sharma,1889.44,2026-12-04,Electronics,Hyderabad,Debit Card
+TX1312,Pari Prasad,4418.96,2026-12-09,Home & Living,Warangal,UPI
+TX1313,Anil,5304.82,2026-12-02,Sports & Outdoors,Warangal,UPI
+TX1314,Rohan Krishnan,4344.32,2026-12-16,Fashion,Pune,UPI
+TX1315,Harsha,1513.69,2026-12-11,Groceries,Warangal,UPI
+TX1316,Harini Joshi,1608.72,2026-11-27,Books & Stationery,Chennai,UPI
+TX1317,Ishaan Das,5865.98,2026-12-01,Home & Living,Vijayawada,Credit Card
+TX1318,Swathi,454.30,2026-11-24,Groceries,Hyderabad,Debit Card
+TX1319,Sai Kulkarni,686.62,2026-12-02,Health & Beauty,Bengaluru,Debit Card
+TX1320,Charan,3265.89,2026-12-06,Health & Beauty,Hyderabad,Net Banking
+TX1321,Lakshmi,457.56,2026-12-07,Groceries,Chennai,UPI
+TX1322,Shreya Iyer,269.34,2026-11-23,Books & Stationery,Visakhapatnam,UPI
+TX1323,Rahul,1090.82,2026-12-15,Fashion,Warangal,Net Banking
+TX1001,Vikram,13778.46,2026-11-29,Electronics,Pune,Credit Card
+TX1324,Navya Das,1686.07,2026-12-01,Fashion,Delhi,Credit Card
+TX1325,Rohan Raju,12003.78,2026-12-06,Electronics,Mumbai,UPI
+TX1326,Ramesh Mehta,3038.45,2026-12-17,Fashion,Chennai,Debit Card
+TX1327,Shilpa Verma,3555.23,2026-12-13,Electronics,Chennai,Credit Card
+TX1328,Sowmya Subramanian,1749.49,2026-11-26,Fashion,Pune,Credit Card
+TX1329,Riya Natarajan,7478.80,2026-12-19,Electronics,Vijayawada,Credit Card
+TX1330,Bhavya,1156.58,2026-12-11,Groceries,Chennai,Net Banking
+TX1331,Padma Krishnan,3855.18,2026-12-16,Home & Living,Hyderabad,Credit Card
+TX1332,Aarav Kulkarni,1079.25,2026-12-02,Groceries,Vijayawada,UPI
+TX1333,Kumar,2624.25,2026-12-05,Home & Living,Chennai,Debit Card
+TX1334,Harini Menon,8544.00,2026-11-29,Electronics,Ahmedabad,Credit Card
+TX1335,Pari Krishnan,9701.72,2026-12-02,Electronics,Chennai,Debit Card
+TX1336,Arjun,2836.56,2026-11-23,Health & Beauty,Bengaluru,Credit Card
+TX1337,Srinivas Joshi,1828.57,2026-12-11,Sports & Outdoors,Warangal,Debit Card
+TX1338,Naresh Sastry,659.31,2026-11-25,Fashion,Vijayawada,UPI
+TX1339,Meena,5157.47,2026-11-27,Home & Living,Hyderabad,UPI
+TX1340,Nithya,1032.90,2026-11-30,Books & Stationery,Pune,Net Banking
+TX1016,Kiran,1719.12,2026-12-04,Home & Living,Warangal,Wallet
+TX1341,Revathi Natarajan,9313.56,2026-12-11,Electronics,Unknown,Credit Card
+TX1342,Sneha,7579.85,2026-12-13,Sports & Outdoors,Hyderabad,Credit Card
+TX1343,Suresh Agarwal,3361.92,2026-12-05,Home & Living,Ahmedabad,Debit Card
+TX1344,Kumar,2353.87,2026-11-24,Electronics,Chennai,UPI
+TX1345,Aarav Bose,4297.27,2026-12-06,Fashion,Visakhapatnam,Credit Card
+TX1346,Sai,786.30,2026-12-08,Books & Stationery,Hyderabad,UPI
+TX1347,Ramesh Patel,1217.43,2026-12-19,Books & Stationery,Visakhapatnam,Credit Card
+TX1348,Siddharth Agarwal,4441.16,2026-11-30,Electronics,Visakhapatnam,UPI
+TX1349,Arjun Murthy,1374.54,2026-12-21,Health & Beauty,Pune,Debit Card
+TX1350,Ravi,251.60,2026-12-17,Books & Stationery,Hyderabad,Debit Card
+TX1351,Pranav Das,1453.37,2026-12-22,Groceries,Warangal,Credit Card
+TX1352,Aarav Banerjee,844.84,2026-12-20,Books & Stationery,Chennai,Credit Card
+TX1353,Kumar,2100.53,2026-11-26,Groceries,Chennai,Debit Card
+TX1354,Ira Sastry,1908.39,2026-11-25,Health & Beauty,Hyderabad,Credit Card
+TX1355,Padma Nair,4193.65,2026-12-18,Home & Living,Chennai,Debit Card
+TX1356,Sowmya Patel,3466.54,2026-12-05,Home & Living,Mumbai,UPI
+TX1357,Gayathri Menon,2208.66,2026-12-12,Home & Living,Coimbatore,UPI
+TX1043,Ramesh Patel,8997.52,2026-12-05,Electronics,Visakhapatnam,Credit Card
+TX1358,Venkat Krishnan,1212.95,2026-11-24,Books & Stationery,Vijayawada,UPI
+TX1359,Ishaan Das,663.31,2026-11-24,Fashion,Vijayawada,Wallet
+TX1360,Ramesh Patel,4362.26,2026-12-17,Sports & Outdoors,Visakhapatnam,Net Banking
+TX1361,Krishna Prasad,4010.49,2026-12-10,Electronics,Visakhapatnam,Credit Card
+TX1362,Ramesh Naidu,1326.06,2026-12-02,Groceries,Ahmedabad,UPI
+TX1363,Priya,13259.83,2026-12-06,Electronics,Hyderabad,UPI
+TX1364,Deepika Joshi,12322.75,2026-12-20,Electronics,Visakhapatnam,Net Banking
+TX1365,Madhav,6758.50,2026-12-11,Home & Living,Bengaluru,Wallet
+TX1366,Revathi Natarajan,1795.22,2026-11-27,Groceries,Unknown,UPI
+TX1367,Priya,2267.94,2026-12-04,Health & Beauty,Hyderabad,Credit Card
+TX1368,Priya,3847.88,2026-12-17,Fashion,Hyderabad,UPI
+TX1369,Tarun Joshi,1066.00,2026-12-03,Fashion,Delhi,Credit Card
+TX1370,Varun,9465.79,2026-12-14,Electronics,Bengaluru,UPI
+TX1371,Priya,4418.69,2026-12-07,Home & Living,Hyderabad,UPI
+TX1372,Riya Natarajan,559.00,2026-12-15,Health & Beauty,Vijayawada,UPI
+TX1373,Ishaan Mehta,1679.60,2026-12-20,Groceries,Delhi,Credit Card
+TX1374,Lakshmi,3524.94,2026-12-22,Electronics,Chennai,Credit Card
+TX1089,Aditya Prasad,4859.79,2026-12-18,Home & Living,Coimbatore,Debit Card
+TX1375,Kavya Agarwal,1104.38,2026-12-02,Groceries,Mumbai,Credit Card
+TX1376,Yash Mehta,2994.78,2026-11-28,Health & Beauty,Coimbatore,Net Banking
+TX1377,Suresh Reddy,914.69,2026-11-29,Health & Beauty,Coimbatore,Debit Card
+TX1378,Ramesh Joshi,5612.75,2026-11-30,Electronics,Vijayawada,UPI
+TX1379,Srinivas Joshi,4395.00,2026-12-05,Home & Living,Warangal,Credit Card
+TX1380,Teja,2746.24,2026-12-08,Health & Beauty,Vijayawada,UPI
+TX1381,Ishaan Naidu,8497.28,2026-12-08,Electronics,Warangal,Debit Card
+TX1382,Sowmya Sharma,10851.64,2026-11-24,Electronics,Visakhapatnam,UPI
+TX1383,Meena,4500.78,2026-12-17,Home & Living,Hyderabad,Credit Card
+TX1384,Arjun Rao,7640.74,2026-11-29,Electronics,Bengaluru,Net Banking
+TX1385,Pooja,1306.34,2026-12-02,Fashion,Chennai,Credit Card
+TX1386,Myra Naidu,3005.21,2026-12-10,Health & Beauty,Kochi,Debit Card
+TX1387,Sai Das,12062.25,2026-12-10,Electronics,Visakhapatnam,UPI
+TX1388,Shreya Gupta,1866.36,2026-12-09,Home & Living,Visakhapatnam,UPI
+TX1389,Naveen,9368.46,2026-12-21,Electronics,Pune,Debit Card
+TX1390,Swathi,1679.42,2026-12-05,Groceries,Hyderabad,UPI
+TX1391,Pooja,885.81,2026-11-28,Groceries,Chennai,Wallet
+TX1126,Shreya Iyer,4980.47,2026-12-13,Electronics,Visakhapatnam,Debit Card
+TX1392,Gayathri Menon,1195.68,2026-12-21,Groceries,Coimbatore,Net Banking
+TX1393,Priya,1802.47,2026-12-17,Health & Beauty,Hyderabad,Credit Card
+TX1394,Harini Murthy,8484.88,2026-12-16,Electronics,Chennai,Wallet
+TX1395,Atharv Kulkarni,1317.20,2026-12-15,Groceries,Kochi,Debit Card
+TX1396,Ananya Pillai,4150.36,2026-12-10,Electronics,Warangal,UPI
+TX1397,Kavya,282.79,2026-11-30,Groceries,Vijayawada,Credit Card
+TX1398,Ravi,6072.18,2026-11-25,Sports & Outdoors,Hyderabad,Debit Card
+TX1399,Shreya Das,2980.62,2026-12-04,Fashion,Ahmedabad,UPI
+TX1400,Deepika Prasad,3106.35,2026-11-29,Electronics,Chennai,UPI
+TX1401,Shreya Pillai,1488.28,2026-12-02,Fashion,Hyderabad,Credit Card
+TX1402,Arjun,9110.39,2026-11-28,Electronics,Bengaluru,Credit Card
+TX1403,Atharv Desai,1403.16,2026-12-08,Fashion,Unknown,UPI
+TX1404,Sowmya Krishnan,4788.48,2026-12-13,Electronics,Kochi,UPI
+TX1405,Ganesh Banerjee,1847.68,2026-12-18,Sports & Outdoors,Hyderabad,UPI
+TX1406,Asha,2654.36,2026-12-17,Fashion,Pune,UPI
+TX1407,Kavya,3860.32,2026-12-19,Home & Living,Vijayawada,Net Banking
+TX1408,Aditya Bose,1339.86,2026-12-18,Fashion,Vijayawada,UPI
+TX1174,Priya,3961.33,2026-12-09,Fashion,Hyderabad,UPI
+TX1409,Dinesh Malhotra,4904.51,2026-11-25,Home & Living,Vijayawada,UPI
+TX1410,Navya Sharma,1354.53,2026-12-19,Fashion,Warangal,Credit Card
+TX1411,Chitra Kulkarni,3493.39,2026-11-23,Sports & Outdoors,Vijayawada,Credit Card
+TX1412,Rajesh Rao,950.78,2026-12-21,Fashion,Hyderabad,Credit Card
+TX1413,Arjun,1670.48,2026-12-11,Groceries,Bengaluru,Net Banking
+TX1414,Padma Bose,2143.00,2026-12-07,Groceries,Delhi,Wallet
+TX1415,Pari Prasad,11065.73,2026-12-04,Electronics,Warangal,Net Banking
+TX1416,Rohit,953.61,2026-11-23,Books & Stationery,Hyderabad,Debit Card
+TX1417,Divya,3907.57,2026-12-16,Sports & Outdoors,Chennai,Debit Card
+TX1418,Anil,2068.01,2026-12-09,Sports & Outdoors,Warangal,Credit Card
+TX1419,Shilpa Mehta,1033.22,2026-12-07,Groceries,Coimbatore,Wallet
+TX1420,Keerthi,9933.03,2026-12-19,Electronics,Vijayawada,Wallet
+TX1421,Vasudha Murthy,9165.12,2026-12-08,Electronics,Warangal,UPI
+TX1422,Ravi,378.86,2026-11-29,Groceries,Hyderabad,Credit Card
+TX1423,Rohan Raju,7275.49,2026-12-09,Home & Living,Mumbai,Debit Card
+TX1424,Arjun,748.71,2026-12-01,Books & Stationery,Bengaluru,Debit Card
+TX1425,Ishaan Agarwal,9944.71,2026-12-12,Electronics,Vijayawada,Debit Card
+TX1220,Shreya Joshi,1637.16,2026-12-15,Groceries,Hyderabad,UPI
+TX1426,Chitra Das,2751.89,2026-12-19,Sports & Outdoors,Ahmedabad,UPI
+TX1427,Ananya Pillai,5311.56,2026-12-12,Fashion,Warangal,Net Banking
+TX1428,Suresh Agarwal,1876.77,2026-12-15,Sports & Outdoors,Ahmedabad,Credit Card
+TX1429,Harsha,1200.11,2026-12-16,Groceries,Warangal,Debit Card
+TX1430,Pari Prasad,4274.77,2026-12-05,Home & Living,Warangal,UPI
+TX1431,Arjun Murthy,2921.29,2026-11-30,Fashion,Pune,Wallet
+TX1432,Harsha,6614.90,2026-11-25,Home & Living,Warangal,Wallet
+TX1433,Karthik Reddy,3514.84,2026-12-11,Sports & Outdoors,Ahmedabad,UPI
+TX1434,Karthik Patel,1557.44,2026-12-10,Fashion,Warangal,Credit Card
+TX1435,Kumar,2571.68,2026-12-17,Fashion,Chennai,UPI
+TX1436,Aditya Prasad,4783.16,2026-12-13,Fashion,Coimbatore,Credit Card
+TX1437,Navya Choudhary,1270.79,2026-12-15,Fashion,Mumbai,Net Banking
+TX1438,Sowmya Sharma,4444.03,2026-12-07,Home & Living,Visakhapatnam,Net Banking
+TX1439,Tarun Joshi,4356.50,2026-12-06,Home & Living,Delhi,Wallet
+TX1440,Shaurya Mehta,2421.08,2026-11-24,Fashion,Mumbai,Credit Card
+TX1441,Bhavya,10183.00,2026-12-04,Electronics,Chennai,UPI
+TX1442,Harini Murthy,3305.09,2026-12-01,Sports & Outdoors,Chennai,Credit Card
+TX1268,Rajesh Rao,11372.65,2026-11-24,Electronics,Hyderabad,Credit Card
+TX1443,Madhav,1020.05,2026-12-13,Sports & Outdoors,Bengaluru,Debit Card
+TX1444,Shilpa Mehta,3901.84,2026-11-27,Fashion,Coimbatore,UPI
+TX1445,Ganesh Banerjee,5741.44,2026-12-19,Electronics,Hyderabad,Debit Card
+TX1446,Yash Mehta,12011.30,2026-12-14,Electronics,Coimbatore,Net Banking
+TX1447,Ganesh Banerjee,2212.07,2026-11-30,Sports & Outdoors,Hyderabad,Credit Card
+TX1448,Kavya Agarwal,2389.70,2026-12-19,Electronics,Mumbai,UPI
+TX1449,Padma Agarwal,4644.60,2026-11-24,Fashion,Delhi,Debit Card
+TX1450,Rahul,5405.75,2026-11-25,Electronics,Warangal,Credit Card
+TX1451,Sai,12021.55,2026-11-25,Electronics,Hyderabad,UPI
+TX1452,Vasudha Murthy,1832.38,2026-12-22,Electronics,Warangal,Debit Card
+TX1453,Meera Malhotra,3064.09,2026-11-27,Health & Beauty,Visakhapatnam,UPI
+TX1454,Ramesh Naidu,12251.27,2026-12-16,Electronics,Ahmedabad,Net Banking
+TX1455,Pari Krishnan,3300.44,2026-12-18,Electronics,Chennai,UPI
+TX1456,Sowmya Gupta,9170.79,2026-11-30,Electronics,Bengaluru,Credit Card
+TX1457,Pranav Patel,407.72,2026-11-30,Books & Stationery,Mumbai,Net Banking
+TX1458,Yash Kulkarni,5694.05,2026-12-20,Electronics,Delhi,UPI
+TX1459,Ishaan Mehta,10679.87,2026-12-21,Electronics,Delhi,UPI
+TX1312,Pari Prasad,4418.96,2026-12-09,Home & Living,Warangal,UPI
+TX1460,Rahul,5693.38,2026-12-05,Sports & Outdoors,Warangal,UPI
+TX1461,Kavya,4397.74,2026-12-21,Fashion,Vijayawada,Net Banking
+TX1462,Pari Choudhary,225.69,2026-12-09,Books & Stationery,Kochi,Wallet
+TX1463,Vikram,508.65,2026-12-09,Books & Stationery,Pune,UPI
+TX1464,Anil,1884.59,2026-12-18,Groceries,Warangal,UPI
+TX1465,Rohan Raju,5304.96,2026-12-15,Sports & Outdoors,Mumbai,Credit Card
+TX1466,Radha Murthy,869.26,2026-12-18,Groceries,Visakhapatnam,Debit Card
+TX1467,Pranav Das,10917.43,2026-12-08,Electronics,Warangal,Credit Card
+TX1468,Arjun Rao,2038.26,2026-12-20,Fashion,Bengaluru,Credit Card
+TX1469,Ira Iyer,1995.89,2026-12-03,Health & Beauty,Coimbatore,Credit Card
+TX1470,Kumar,1359.42,2026-12-07,Health & Beauty,Chennai,Wallet
+TX1471,Ananya Pillai,2372.43,2026-12-04,Home & Living,Warangal,UPI
+TX1472,Dinesh Nair,3157.74,2026-11-30,Home & Living,Hyderabad,Credit Card
+TX1473,Shaurya Mehta,2136.85,2026-12-13,Electronics,Mumbai,UPI
+TX1474,Meera Choudhary,4591.01,2026-12-19,Fashion,Mumbai,UPI
+TX1475,Sowmya Subramanian,4803.95,2026-11-24,Sports & Outdoors,Pune,Net Banking
+TX1476,Ishaan Natarajan,11899.58,2026-11-24,Electronics,Ahmedabad,Net Banking
+TX1365,Madhav,6758.50,2026-12-11,Home & Living,Bengaluru,Wallet
+TX1477,Radha Murthy,5139.88,2026-12-17,Sports & Outdoors,Visakhapatnam,UPI
+TX1478,Radha Murthy,6246.03,2026-12-04,Electronics,Visakhapatnam,UPI
+TX1479,Harini Murthy,1619.92,2026-11-29,Books & Stationery,Chennai,Debit Card
+TX1480,Rajesh Subramanian,791.47,2026-11-28,Fashion,Chennai,UPI
+TX1481,Nikhil Murthy,1706.23,2026-11-23,Health & Beauty,Pune,Wallet
+TX1482,Vasudha Murthy,4727.53,2026-12-11,Electronics,Warangal,UPI
+TX1483,Harsha,1420.04,2026-12-14,Groceries,Warangal,Credit Card
+TX1484,Pooja,1321.88,2026-12-01,Health & Beauty,Chennai,UPI
+TX1485,Aditya Iyer,2217.44,2026-11-29,Electronics,Mumbai,UPI
+TX1486,Karthik Reddy,6104.21,2026-12-13,Sports & Outdoors,Ahmedabad,Debit Card
+TX1487,Ira Kulkarni,1485.90,2026-11-27,Groceries,Delhi,UPI
+TX1488,Sai Kulkarni,2996.13,2026-11-30,Health & Beauty,Bengaluru,UPI
+TX1489,Aarohi Mehta,1243.91,2026-12-12,Groceries,Ahmedabad,UPI
+TX1490,Yash Sharma,3024.40,2026-12-11,Electronics,Vijayawada,Wallet
+TX1491,Shaurya Mehta,1796.60,2026-11-28,Health & Beauty,Mumbai,UPI
+TX1492,Sravani Sastry,1394.27,2026-11-28,Health & Beauty,Delhi,Net Banking
+TX1493,Rohit,2113.27,2026-12-02,Fashion,Hyderabad,Credit Card
+TX1419,Shilpa Mehta,1033.22,2026-12-07,Groceries,Coimbatore,Wallet
+TX1494,Ira Sastry,3428.34,2026-12-07,Fashion,Hyderabad,Credit Card
+TX1495,Ravi,1812.15,2026-12-17,Groceries,Hyderabad,Credit Card
+TX1496,Harini Joshi,1110.27,2026-12-18,Fashion,Chennai,Debit Card
+TX1497,Sravani Nair,768.71,2026-12-04,Health & Beauty,Ahmedabad,Credit Card
+TX1498,Ravi,10854.95,2026-12-22,Electronics,Hyderabad,Net Banking
+TX1499,Keerthi,2871.35,2026-12-01,Fashion,Vijayawada,UPI
+TX1500,Suresh Reddy,6452.81,2026-12-09,Electronics,Coimbatore,UPI
+TX1501,Pari Varma,910.57,2026-12-01,Home & Living,Chennai,Debit Card
+TX1502,Meena,4344.13,2026-11-23,Home & Living,Hyderabad,Debit Card
+TX1503,Priya,2200.51,2026-11-28,Home & Living,Hyderabad,Debit Card
+TX1504,Ramesh Mehta,3609.96,2026-12-12,Sports & Outdoors,Chennai,Credit Card
+TX1505,Kavya Sharma,1885.44,2026-12-18,Home & Living,Vijayawada,Net Banking
+TX1506,Vivaan Das,1744.48,2026-11-24,Health & Beauty,Unknown,UPI
+TX1507,Rohit,6617.47,2026-12-08,Home & Living,Hyderabad,Credit Card
+TX1508,Shaurya Mehta,1210.57,2026-12-10,Books & Stationery,Mumbai,Debit Card
+TX1509,Kavya,8326.07,2026-11-28,Home & Living,Vijayawada,Debit Card
+TX1510,Kiran,1977.94,2026-12-06,Fashion,Warangal,Credit Card
+TX1490,Yash Sharma,3024.40,2026-12-11,Electronics,Vijayawada,Wallet
+TX1511,Arjun Rao,6067.99,2026-11-29,Electronics,Bengaluru,Wallet
+TX1512,Kavya,1926.38,2026-12-11,Electronics,Vijayawada,UPI
+TX1513,Kiran,1109.63,2026-12-16,Health & Beauty,Warangal,UPI
+TX1514,Suresh Rao,1726.46,2026-12-14,Groceries,Chennai,Debit Card
+TX1515,Naresh Malhotra,377.79,2026-12-15,Books & Stationery,Chennai,Wallet
+TX1516,Pooja,3465.01,2026-12-02,Fashion,Chennai,UPI
+TX1517,Lakshmi,658.36,2026-11-24,Groceries,Chennai,Credit Card
+TX1518,Vivaan Joshi,1306.89,2026-12-17,Groceries,Ahmedabad,UPI
+TX1519,Myra Varma,2633.72,2026-11-24,Health & Beauty,Visakhapatnam,Debit Card
+TX1520,Ananya Sharma,4671.22,2026-11-24,Fashion,Kochi,Debit Card

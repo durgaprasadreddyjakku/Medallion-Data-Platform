@@ -1,0 +1,5 @@
+{
+  "bucket": "YOUR_DEPLOYED_BUCKET",
+  "key": "incoming/sales.csv",
+  "execution_id": "manual-test-001"
+}

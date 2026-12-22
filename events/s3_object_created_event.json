@@ -1,0 +1,21 @@
+{
+  "version": "0",
+  "id": "example-event-id",
+  "detail-type": "Object Created",
+  "source": "aws.s3",
+  "account": "123456789012",
+  "time": "2026-12-22T00:00:00Z",
+  "region": "ap-south-1",
+  "resources": [
+    "arn:aws:s3:::YOUR_DEPLOYED_BUCKET"
+  ],
+  "detail": {
+    "bucket": {
+      "name": "YOUR_DEPLOYED_BUCKET"
+    },
+    "object": {
+      "key": "incoming/sales.csv",
+      "size": 150
+    }
+  }
+}
